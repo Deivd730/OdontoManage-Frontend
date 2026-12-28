@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh; /* Esto hará que el login se centre solito */
+  min-height: 100vh;
   width: 100%;
   background-color: var(--bg-minimal);
 }
@@ -104,6 +104,42 @@ input.input-error {
   cursor: not-allowed;
 }
 
+.btn-minimal-secondary {
+  width: 100%;
+  background-color: transparent;
+  color: #1b7339;
+  border: 1px solid #1b7339;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.btn-minimal-secondary:hover:not(:disabled) {
+  background-color: rgba(27, 115, 57, 0.08);
+  border-color: #145a2d;
+  color: #145a2d;
+  box-shadow: 0 5px 15px rgba(27, 115, 57, 0.2);
+}
+
+.btn-minimal-secondary:active:not(:disabled) {
+  background-color: rgba(27, 115, 57, 0.16);
+  box-shadow: 0 2px 6px rgba(27, 115, 57, 0.2);
+  transform: translateY(1px);
+}
+
+.btn-minimal-secondary:disabled {
+  background-color: transparent;
+  border-color: #ccc;
+  color: #999;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 /* Alertas */
 .minimal-alert {
   font-size: 13px;
@@ -195,7 +231,8 @@ input.input-error {
   }
 }
 
-.btn-minimal:focus {
+.btn-minimal:focus,
+.btn-minimal-secondary:focus {
   outline: 2px solid var(--primary-dark);
   outline-offset: 2px;
 }

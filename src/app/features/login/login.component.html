@@ -47,10 +47,23 @@
       </div>
 
       <button type="submit" class="btn-minimal" [disabled]="isLoading()">
-        @if (isLoading()) {
+        @if (isLoading() && !isGuestLoading()) {
           <span class="dot-loader"></span>
         } @else {
           Iniciar sessió
+        }
+      </button>
+
+      <button
+        type="button"
+        class="btn-minimal-secondary"
+        [disabled]="isLoading()"
+        (click)="loginAsGuest()"
+      >
+        @if (isGuestLoading()) {
+          <span class="dot-loader"></span>
+        } @else {
+          Continuar com a convidat
         }
       </button>
     </form>
